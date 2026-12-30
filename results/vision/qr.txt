@@ -1,0 +1,45 @@
+## qr_limpio original lee 10/10
+VLL                  12.16 kB/cuadro    5.83 Mb/s err  0 cod  1.36 dec  0.56 lat   2.01±0.06 max   738 fps lee 10/10
+x264 uf sin perd     42.89 kB/cuadro   20.57 Mb/s err  0 cod  2.64 dec  0.80 lat   3.79±0.14 max   379 fps lee 10/10
+AV1 pant sin perd     6.21 kB/cuadro    2.98 Mb/s err  0 cod 20.13 dec  4.42 lat 154.61±5.18 max    50 fps lee 10/10
+AV1 pant cq20         3.79 kB/cuadro    1.82 Mb/s err 20 cod 14.78 dec  4.70 lat  23.54±0.85 max    68 fps lee 10/10
+AV1 pant cq45         3.39 kB/cuadro    1.63 Mb/s err239 cod 14.72 dec  4.94 lat  23.16±0.58 max    68 fps lee 10/10
+AV1 pant cq63         3.08 kB/cuadro    1.48 Mb/s err239 cod 14.45 dec  4.36 lat  21.57±0.32 max    69 fps lee 10/10
+x264 uf crf28        26.82 kB/cuadro   12.86 Mb/s err127 cod  2.18 dec  0.71 lat   3.10±0.10 max   459 fps lee 10/10
+x264 uf crf40        11.56 kB/cuadro    5.54 Mb/s err239 cod  2.17 dec  0.55 lat   2.82±0.11 max   460 fps lee 10/10
+## qr_denso original lee 10/10
+VLL                  34.43 kB/cuadro   16.51 Mb/s err  0 cod  1.76 dec  0.77 lat   2.81±0.04 max   568 fps lee 10/10
+x264 uf sin perd    178.50 kB/cuadro   85.60 Mb/s err  0 cod  3.41 dec  1.59 lat   6.43±0.15 max   293 fps lee 10/10
+AV1 pant sin perd    12.36 kB/cuadro    5.93 Mb/s err  0 cod 25.19 dec  7.63 lat 324.66±3.79 max    40 fps lee 10/10
+AV1 pant cq20        11.83 kB/cuadro    5.68 Mb/s err 16 cod 18.33 dec  7.48 lat 106.59±2.57 max    55 fps lee 10/10
+AV1 pant cq45        11.74 kB/cuadro    5.63 Mb/s err229 cod 19.11 dec  8.07 lat 129.10±22.02 max    52 fps lee 10/10
+AV1 pant cq63        11.69 kB/cuadro    5.61 Mb/s err239 cod 18.62 dec  7.58 lat 115.99±14.18 max    54 fps lee 10/10
+x264 uf crf28        71.54 kB/cuadro   34.31 Mb/s err200 cod  2.81 dec  1.36 lat   4.74±0.13 max   356 fps lee 10/10
+x264 uf crf40        24.17 kB/cuadro   11.59 Mb/s err239 cod  2.65 dec  0.82 lat   3.67±0.14 max   377 fps lee 1/10
+## muro original lee 210/210
+VLL                 150.77 kB/cuadro   72.30 Mb/s err  0 cod  4.54 dec  1.54 lat   7.28±0.26 max   220 fps lee 210/210
+x264 uf sin perd    933.64 kB/cuadro  447.70 Mb/s err  0 cod  5.69 dec  6.36 lat  19.51±0.30 max   157 fps lee 210/210
+AV1 pant sin perd    92.31 kB/cuadro   44.26 Mb/s err  0 cod 52.34 dec 20.27 lat 1214.79±12.65 max    19 fps lee 210/210
+AV1 pant cq20        88.82 kB/cuadro   42.59 Mb/s err  7 cod 40.18 dec 19.15 lat 825.45±19.66 max    25 fps lee 210/210
+AV1 pant cq45        88.68 kB/cuadro   42.52 Mb/s err232 cod 41.66 dec 20.41 lat 871.17±5.22 max    24 fps lee 210/210
+AV1 pant cq63        88.07 kB/cuadro   42.23 Mb/s err239 cod 40.13 dec 18.97 lat 820.05±3.33 max    25 fps lee 131/210
+x264 uf crf28       266.39 kB/cuadro  127.74 Mb/s err220 cod  5.61 dec  4.39 lat  12.13±0.24 max   178 fps lee 210/210
+x264 uf crf40        86.19 kB/cuadro   41.33 Mb/s err239 cod  4.52 dec  1.76 lat   6.97±0.22 max   221 fps lee 21/210
+## color original lee 30/30
+VLL                  77.83 kB/cuadro   37.32 Mb/s err  0 cod  2.66 dec  1.20 lat   4.48±0.05 max   376 fps lee 30/30
+x264 uf sin perd    409.96 kB/cuadro  196.58 Mb/s err  0 cod  4.51 dec  2.92 lat  10.71±0.05 max   222 fps lee 30/30
+AV1 pant sin perd   599.16 kB/cuadro  287.31 Mb/s err  0 cod 53.92 dec 35.30 lat 1235.25±6.36 max    19 fps lee 30/30
+AV1 pant cq20       347.42 kB/cuadro  166.60 Mb/s err239 cod 40.56 dec 25.38 lat 812.17±14.44 max    25 fps lee 30/30
+AV1 pant cq45       165.72 kB/cuadro   79.47 Mb/s err219 cod 30.85 dec 17.10 lat 507.53±3.56 max    32 fps lee 30/30
+AV1 pant cq63        50.59 kB/cuadro   24.26 Mb/s err239 cod 22.17 dec  8.92 lat 236.74±2.92 max    45 fps lee 11/30
+x264 uf crf28       194.32 kB/cuadro   93.18 Mb/s err189 cod  4.03 dec  2.87 lat   8.45±0.14 max   248 fps lee 30/30
+x264 uf crf40       111.59 kB/cuadro   53.51 Mb/s err239 cod  4.06 dec  2.01 lat   6.97±0.07 max   246 fps lee 21/30
+## girado original lee 10/10
+VLL                 136.06 kB/cuadro   65.24 Mb/s err  0 cod  2.25 dec  0.92 lat   4.25±0.05 max   445 fps lee 10/10
+x264 uf sin perd    280.73 kB/cuadro  134.62 Mb/s err  0 cod  4.02 dec  2.30 lat   8.57±0.15 max   249 fps lee 10/10
+AV1 pant sin perd   167.61 kB/cuadro   80.37 Mb/s err  0 cod 73.19 dec 20.02 lat 1820.95±12.88 max    14 fps lee 10/10
+AV1 pant cq20        60.16 kB/cuadro   28.85 Mb/s err111 cod 42.33 dec 13.72 lat 862.11±10.08 max    24 fps lee 10/10
+AV1 pant cq45        51.40 kB/cuadro   24.65 Mb/s err219 cod 34.80 dec 12.63 lat 629.43±6.50 max    29 fps lee 10/10
+AV1 pant cq63        28.78 kB/cuadro   13.80 Mb/s err239 cod 24.83 dec  8.63 lat 312.95±8.00 max    40 fps lee 10/10
+x264 uf crf28        76.39 kB/cuadro   36.63 Mb/s err195 cod  3.38 dec  1.47 lat   5.46±0.16 max   296 fps lee 10/10
+x264 uf crf40        23.57 kB/cuadro   11.30 Mb/s err239 cod  2.82 dec  0.84 lat   3.85±0.18 max   355 fps lee 1/10
