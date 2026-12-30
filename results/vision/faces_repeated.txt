@@ -1,0 +1,25 @@
+sin cara detectada 0
+## caras40.yuv
+VLL λ8        79.5 Mb/s 36.9 dB err8 lat 4.90±0.02 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ10       71.8 Mb/s 35.1 dB err10 lat 4.48±0.03 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ14       56.5 Mb/s 32.6 dB err14 lat 3.73±0.17 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ20       38.3 Mb/s 30.5 dB err20 lat 2.76±0.12 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf18    13.4 Mb/s 39.4 dB err22 lat 5.56±0.12 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf20     6.1 Mb/s 38.8 dB err23 lat 3.92±0.17 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf22     4.5 Mb/s 38.3 dB err30 lat 3.42±0.13 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf24     3.3 Mb/s 37.7 dB err43 lat 3.34±0.11 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf26     2.5 Mb/s 36.8 dB err59 lat 3.18±0.05 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf28     2.1 Mb/s 35.8 dB err63 lat 3.25±0.12 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf30     1.7 Mb/s 34.7 dB err76 lat 3.04±0.08 identifica 100.0%  verifica@0,1%  99.7%  n=600
+## caras26.yuv
+VLL λ8        52.0 Mb/s 37.1 dB err8 lat 3.94±0.13 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ10       45.8 Mb/s 35.4 dB err10 lat 3.45±0.14 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ14       38.7 Mb/s 32.7 dB err14 lat 3.12±0.14 identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ20       25.9 Mb/s 30.6 dB err20 lat 2.25±0.15 identifica 100.0%  verifica@0,1%  98.8%  n=600
+x264 crf18    13.7 Mb/s 39.6 dB err16 lat 5.50±0.10 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf20     4.9 Mb/s 39.1 dB err21 lat 3.65±0.07 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf22     3.5 Mb/s 38.8 dB err31 lat 3.18±0.08 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf24     2.5 Mb/s 38.4 dB err36 lat 3.11±0.04 identifica 100.0%  verifica@0,1% 100.0%  n=600
+x264 crf26     1.9 Mb/s 37.6 dB err57 lat 2.92±0.04 identifica 100.0%  verifica@0,1%  99.5%  n=600
+x264 crf28     1.7 Mb/s 36.7 dB err66 lat 2.91±0.06 identifica  99.5%  verifica@0,1%  97.8%  n=600
+x264 crf30     1.4 Mb/s 35.5 dB err77 lat 2.87±0.07 identifica  98.5%  verifica@0,1%  93.0%  n=600
