@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,caption,microtype,setspace}
+\definecolor{mainblue}{RGB}{40,75,110}
+\usepackage[colorlinks=true,linkcolor=mainblue,citecolor=mainblue,urlcolor=mainblue,pdftitle={VLL (Very Low Latency): A Bounded-Error Video Codec with Lower Frame Latency than x264 on Gigabit Links},pdfauthor={Andres Sebastian Pirolo}]{hyperref}
+\setstretch{1.04}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\usepackage{titlesec}\titleformat{\section}{\Large\bfseries\color{mainblue}}{\thesection.}{.5em}{}
+\newtheorem{proposition}{Proposition}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\footnotesize\color{gray}Andrés Sebastián Pirolo (2026)}
+\fancyfoot[R]{\footnotesize\color{gray}v1.0 $\cdot$ CC BY-NC-ND 4.0 $\cdot$ \thepage}
+\fancyfoot[C]{\footnotesize\color{gray}DOI \href{https://doi.org/10.5281/zenodo.25777495}{10.5281/zenodo.25777495}}
+\graphicspath{{./}{../figures/}}
+\begin{document}
+\begin{titlepage}\thispagestyle{fancy}\setcounter{page}{1}\begin{center}
+\vspace*{.3cm}{\Huge\bfseries\color{mainblue}VLL: Very Low Latency\par}\vspace{.35cm}
+{\Large\color{mainblue}A Bounded-Error Video Codec with Lower\\Frame Latency than x264 on Gigabit Links\par}\vspace{.6cm}
+{\large\bfseries Andrés Sebastián Pirolo\par}\vspace{.2cm}
+ORCID: \href{https://orcid.org/0009-0004-3899-1222}{0009-0004-3899-1222}\\Version 1.0\\December 30, 2026\\Concept DOI: \href{https://doi.org/10.5281/zenodo.25777495}{10.5281/zenodo.25777495}
+\end{center}
+\vspace{.25cm}\begin{center}\textbf{\color{mainblue}Abstract}\end{center}\begin{spacing}{1.05}
+Interactive video, such as remote desktops, local game streaming and remote operation, is limited by the time between capturing a frame and showing it. On fast local links, encoding and decoding take a large part of that time. We present VLL (Very Low Latency), an integer-only video codec that spends bandwidth to save time. Each frame is predicted from the previous one with a motion vector per strip and plane, differences up to a limit $\lambda$ are discarded, and the others are sent exactly through a bitmap and a fast general-purpose compressor. Every frame leaves as soon as it is encoded, and no decoded sample differs from the source by more than $\lambda$; with $\lambda=0$ the codec is lossless. We compared VLL with x264 in its ultrafast, zero-latency configuration at matched luma quality, on three 720p clips and three quality levels, on the same two-core processor. Over a simulated 1~Gbit/s link, the mean latency of VLL was lower in all nine cases, by 10 to 39 percent. On camera video VLL used up to 2.4 times the data, so x264 is preferable on slow links: on one clip at 41~dB both met near 600~Mbit/s. VLL therefore offers a simple alternative when latency and a guaranteed error matter more than bandwidth.
+\end{spacing}
+\textbf{Keywords:} low-latency video; near-lossless coding; bounded error; lossless video; game streaming; remote desktop; x264; Zstandard.\par
+\textbf{Licensing:} manuscript CC BY-NC-ND 4.0; code and data PolyForm Noncommercial 1.0.0.
+\end{titlepage}\setcounter{page}{2}
+
+\section{Introduction}
+A video frame reaches a remote user after it has been encoded, transmitted and decoded. Modern codecs reduce the second term with transforms, quantization and adaptive entropy coding \cite{h264}. This is the right choice on the open internet, where the link is slow. On a wired local network the balance changes. A 720p frame of lossless video takes about six milliseconds to cross a 1~Gbit/s link, while a software encoder and decoder together can take more than fifteen.
+
+Transform codecs also give no guarantee about individual samples. Their mean quality may be high while some pixel is far from its true value. This matters when an operator reads a gauge, inspects a part or measures on the image.
+
+VLL (Very Low Latency) addresses both points with a deliberately simple design: temporal prediction, a dead zone and a fast byte compressor. The question of this work is whether that simplicity lowers the total latency against a mature encoder set for speed, at equal quality. Here we show that it does on a 1~Gbit/s link in every case tested, and we measure how much bandwidth it costs.
+
+This paper replaces the design of an earlier preprint \cite{vll1}. That version grouped up to 75 frames in each packet, which added delay. It also attributed to the code vector instructions that it did not contain and described the repetition of frames as compression. Those statements and its size table are withdrawn. Everything below was measured again with the code that accompanies this paper.
+
+\section{Method}
+\textbf{Structure.} A frame in YUV 4:2:0 with 8 bits per sample is split into four horizontal strips, processed in parallel. Each strip produces one packet per frame. There is no look-ahead and no frame reordering. A key frame is sent every 60 frames.
+
+\textbf{Prediction.} For each strip and plane, the encoder searches one integer motion vector within $\pm8$ samples over a sparse grid. Displacements that would leave the frame repeat its border. The displaced previous reconstruction is the prediction $P$. In key frames, each sample is instead predicted from its left neighbour and coded without loss.
+
+\textbf{Dead zone.} Let $I$ be the source sample. The decoder obtains
+\begin{equation}
+\hat I=\begin{cases}P,&|I-P|\le\lambda,\\ I,&|I-P|>\lambda.\end{cases}\label{eq:dz}
+\end{equation}
+Differences are stored modulo 256 in one byte, which is reversible because $P$ is known to both sides.
+
+\textbf{Packing.} A bitmap marks the samples that change and is followed by their differences. The result is compressed with Zstandard at level 1 \cite{zstd}. The decoder only decompresses, copies and adds.
+
+\begin{proposition}
+If all packets arrive intact, every decoded sample satisfies $|I-\hat I|\le\lambda$ in every frame, and encoder and decoder keep identical reconstructions.
+\end{proposition}
+\begin{proof}
+In Eq.~\eqref{eq:dz} the error is at most $\lambda$ in the first case and zero in the second, whatever the value of $P$. Key frames are exact. Both sides start from the same key frame and apply the same integer operations to the same $P$, so their reconstructions coincide by induction, and errors do not accumulate.
+\end{proof}
+
+The bound itself is not new. JPEG-LS has offered a near-lossless mode with a maximum error for still images since 1999 \cite{loco}, and screen-content tools exist in HEVC \cite{scc}. The contribution here is a minimal temporal design with that property and the measurement of its latency.
+
+\section{Measurements}
+\textbf{Clips.} All clips have $1280\times720$ samples and come from the uncompressed Xiph collection \cite{xiph}. \emph{City} is the first 120 frames of \emph{stockholm}, a slow camera pan with sensor noise. \emph{City $\times$6} takes one of every six of those frames, so that the image moves about 14 samples per frame, beyond the search range of VLL; it has 20 frames. \emph{Game} is a centred crop of 120 frames from a recording of the game CS:GO, with a mostly still menu, a moving cursor and a few abrupt changes. All are played at 59.94 frames per second.
+
+\textbf{Reference.} We used x264 \cite{x264} (core 164) through its library, with the \emph{zerolatency} tuning, a key frame every 60 frames and the \emph{ultrafast} preset, and decoded with the FFmpeg library in its low-delay mode. Each frame was available immediately after its packet. For every $\lambda>0$ we chose the x264 quality setting, in steps of 0.5, whose luma PSNR was closest to that of VLL; the difference was at most 0.25~dB. x264 was run with two and with four threads, and the faster one is reported. The \emph{superfast} preset was also tested for lossless video: it needed fewer data but was slower in all cases.
+
+\textbf{Latency.} Encoding and decoding times were measured per frame on a virtual machine with two Intel Xeon cores at 2.1~GHz. They were then placed in a queue model: frames arrive every 16.7~ms, and the encoder, the link and the decoder each handle one frame at a time. The latency of a frame is the time from its arrival to the end of its decoding. Capture, display, network round trip and packet loss are not included. Every configuration was run five times; tables give the median of the five values. In all runs of VLL the decoded video was equal to the encoder reconstruction and its maximum error, over the three planes, did not exceed $\lambda$.
+
+\section{Results}
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.6pt}
+\caption{VLL against x264 \emph{ultrafast} at matched quality. Maximum error is over all samples, on a scale of 255. Latency is the mean over frames on a 1~Gbit/s link.}\label{tab}
+\begin{tabular}{@{}lc rr rr rr rrr@{}}\toprule
+&&\multicolumn{2}{c}{Data (Mbit/s)}&\multicolumn{2}{c}{PSNR-Y (dB)}&\multicolumn{2}{c}{Max. error}&\multicolumn{3}{c}{Latency (ms)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+Clip&$\lambda$&VLL&x264&VLL&x264&VLL&x264&VLL&x264&Change\\\midrule
+City & 0 & 370 & 368 & exact & exact & 0 & 0 & 13.7 & 21.8 & $-$37\%\\
+ & 2 & 273 & 251 & 49.8 & 50.0 & 2 & 4 & 11.2 & 18.4 & $-$39\%\\
+ & 5 & 163 & 91 & 40.7 & 40.6 & 5 & 17 & 8.3 & 9.9 & $-$16\%\\
+\midrule
+City $\times$6 & 0 & 459 & 372 & exact & exact & 0 & 0 & 16.1 & 23.0 & $-$30\%\\
+ & 2 & 396 & 295 & 52.2 & 52.4 & 2 & 4 & 14.0 & 20.4 & $-$31\%\\
+ & 5 & 314 & 133 & 42.8 & 43.1 & 5 & 11 & 11.7 & 14.0 & $-$17\%\\
+\midrule
+Game & 0 & 89 & 79 & exact & exact & 0 & 0 & 8.4 & 9.3 & $-$10\%\\
+ & 2 & 7.8 & 1.2 & 48.8 & 48.8 & 2 & 24 & 1.7 & 2.0 & $-$17\%\\
+ & 5 & 4.0 & 0.8 & 45.0 & 45.1 & 5 & 44 & 1.3 & 1.7 & $-$25\%\\
+\bottomrule\end{tabular}\end{table}
+
+Table~\ref{tab} gives the main comparison. VLL had the lower mean latency in the nine cases. The gain was largest for the two highest qualities of camera video, between 30 and 39 percent, and smallest for the lossless game clip, 10 percent. The difference comes from both ends of the chain (Fig.~\ref{f1}). On \emph{City} without loss, VLL needed 5.1~ms to encode and 2.4~ms to decode, against 6.6 and 9.1~ms for x264.
+
+\begin{figure}[ht]\centering\includegraphics[width=.80\linewidth]{fig1_latency.pdf}\caption{Composition of the mean latency at 1~Gbit/s. Each pair compares the two codecs at the same quality.}\label{f1}\end{figure}
+
+\textbf{Cost in data.} Without loss, VLL needed between 1 and 24 percent more data than x264 \emph{ultrafast}. With loss the cost grows. On \emph{City} at 41~dB it used 1.8 times the data, and on \emph{City $\times$6} at 43~dB, 2.4 times. On the game clip both rates are low for a gigabit link, but VLL needed 5 to 7 times more.
+
+\textbf{Error.} At equal PSNR, the largest error of x264 was between 4 and 44 levels, and that of VLL was never above $\lambda$. The balance of data changes when the comparison is made at equal maximum error: on \emph{City}, x264 needed 240~Mbit/s to keep every sample within 5 levels, against 163 for VLL, although its PSNR was then higher (49.6~dB).
+
+\textbf{Slow frames.} The 95th percentile followed the mean in eight of the nine cases. In the game clip with $\lambda=5$ it was 2.5~ms for VLL and 2.3~ms for x264, and with $\lambda=2$ and $5$ the single slowest frame was also later with VLL (7.2 against 6.4~ms, and 7.9 against 5.3~ms). These are key frames and abrupt changes, which VLL codes with little compression.
+
+\begin{figure}[ht]\centering\includegraphics[width=.86\linewidth]{fig2_link_rate.pdf}\caption{Mean latency as a function of the link rate on \emph{City}. When the stream is larger than the link, the queue grows without limit and the curve leaves the graph.}\label{f2}\end{figure}
+
+\textbf{Link rate.} Figure~\ref{f2} shows where each codec is preferable. On \emph{City} without loss, both need almost the same data, and VLL is faster at every rate that can carry the stream. At 41~dB the curves cross near 600~Mbit/s. At 100~Mbit/s the VLL stream does not fit, whereas x264 delivers frames in 24~ms.
+
+\textbf{Phone.} A WebAssembly build of the decoder played a 720p synthetic clip of 360 frames with $\lambda=5$ in a browser on the author's Android phone. All frames matched the reference checksum, and decoding took 0.96~ms per frame on average, with a 95th percentile of 2.2~ms and a maximum of 19.9~ms. This build is not part of the deposit.
+
+\section{Discussion}
+The advantage of VLL comes from doing less work, not from better compression. It suits wired local networks, remote desktops, headsets fed by a nearby computer and remote operation where the image is used to measure. It does not suit streaming over the internet, where x264 and newer codecs need much less data for the same quality.
+
+\textbf{Limitations.} Three clips are few, two of them share the same source, and the game clip has little motion. The times belong to one virtual processor and software encoders. Hardware encoders in graphics cards, common in game streaming, were not measured and may change the comparison. The network is a model. A lost packet damages its strip, and motion can spread the damage to others until the next key frame, up to one second later. x264 can trade quality for speed: at a lower quality than any used here it was faster than VLL.
+
+\section{Conclusion}
+A codec made of one motion vector per strip and plane, a dead zone and a fast compressor delivered 720p frames sooner than x264 \emph{ultrafast} at equal quality on a 1~Gbit/s link in nine of nine cases, with a guaranteed maximum error. The price is bandwidth. The next steps are finer motion, recovery after losses and a comparison with hardware encoders.
+
+\section*{Declarations}
+\textbf{Code and data.} The C++17 codec, the x264 measuring program, the scripts and the raw results accompany this deposit. The clips are available from their original source. \textbf{Funding and competing interests.} No external funding. The author offers commercial licenses for the code. \textbf{Use of AI.} The author carried out development and cross-testing with agentic AI (Claude, Anthropic) and other models, and is responsible for the content.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{h264} T. Wiegand, G. J. Sullivan, G. Bjøntegaard, A. Luthra, ``Overview of the H.264/AVC Video Coding Standard,'' \emph{IEEE Trans. Circuits Syst. Video Technol.} 13(7), 560--576, 2003.
+\bibitem{vll1} A. S. Pirolo, VLL-Codec, version 1.0, Zenodo, February 2026. \href{https://doi.org/10.5281/zenodo.18773118}{10.5281/zenodo.18773118}
+\bibitem{zstd} Y. Collet, M. Kucherawy, ``Zstandard Compression and the application/zstd Media Type,'' RFC 8878, 2021.
+\bibitem{loco} M. J. Weinberger, G. Seroussi, G. Sapiro, ``The LOCO-I Lossless Image Compression Algorithm: Principles and Standardization into JPEG-LS,'' \emph{IEEE Trans. Image Process.} 9(8), 1309--1324, 2000.
+\bibitem{scc} J. Xu, R. Joshi, R. A. Cohen, ``Overview of the Emerging HEVC Screen Content Coding Extension,'' \emph{IEEE Trans. Circuits Syst. Video Technol.} 26(1), 50--62, 2016.
+\bibitem{xiph} Xiph.org Foundation, ``Video Test Media [derf's collection].'' \url{https://media.xiph.org/video/derf/}
+\bibitem{x264} VideoLAN, ``x264.'' \url{https://www.videolan.org/developers/x264.html}
+\end{thebibliography}
+\end{document}
