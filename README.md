@@ -1,5 +1,5 @@
 # VLL (Very Low Latency): A Bounded-Error Video Codec with Lower Frame Latency than x264 on Gigabit Links
-Andres Sebastian Pirolo, 2026. Version 1.0. Concept DOI: https://doi.org/10.5281/zenodo.25777495. Replaces the design of VLL-Codec v1.0 (https://doi.org/10.5281/zenodo.18773118).
+Andres Sebastian Pirolo, 2026. Version 1.1. Concept DOI: https://doi.org/10.5281/zenodo.25777495. Replaces the design of VLL-Codec v1.0 (https://doi.org/10.5281/zenodo.18773118).
 
 An integer-only video codec in one C++17 file. It spends bandwidth to save time and guarantees a maximum error per sample (0 = lossless).
 
@@ -10,6 +10,15 @@ An integer-only video codec in one C++17 file. It spends bandwidth to save time 
 | Camera, 41 dB | **8.3 ms**, 163 Mbit/s | 9.9 ms, 91 Mbit/s |
 
 Mean of encoding, link and decoding, two Xeon cores. Capture, display and network round trip are not included. On slow links x264 is the better choice.
+
+Changing QR codes drawn on screen, all lossless:
+
+| 720p, new code in every frame | VLL | x264 ultrafast |
+|---|---|---|
+| One version 40 code | **2.8 ms**, 34 kB per frame | 6.4 ms, 179 kB |
+| Wall of 21 version 40 codes | **7.3 ms**, 151 kB | 19.5 ms, 934 kB |
+
+For face and object recognition VLL is not more efficient than x264; see section 5 of the paper.
 
 ## Build and run
 Linux x86-64, with the development packages of zstd, x264 and FFmpeg:
@@ -29,6 +38,15 @@ Clips, from https://media.xiph.org/video/derf/ (not included):
 - `pan6.yuv`: frames 0, 6, 12, ... of `stockholm.yuv`.
 
 `results/preliminary_run.txt` holds the run of x264 with CRF 4 quoted in the text, among other settings.
+
+QR codes and recognition (section 5). Run inside `code/vision`:
+
+    g++ -O3 -march=native -std=c++17 ../vll.cpp -o vll -lzstd -pthread
+    g++ -O2 x264_output.cpp -o xo -lx264 -lavcodec -lavutil
+    g++ -O2 av1_latency.cpp -o aoml -laom
+    python3 gen.py && python3 gen2.py && python3 qrfin.py
+
+Needs libaom, numpy, opencv-python, qrcode and zxing-cpp. `rec.py` also needs the ORL faces in `orl/` and the SFace and YuNet networks of OpenCV Zoo; `det.py` needs YOLO11n and the camera clips. None of them is included. Console output is in Spanish.
 
 ## Contributing
 See `CONTRIBUTING.md`. Wanted: comparison with hardware encoders, recovery after packet loss, ARM builds, finer motion.
