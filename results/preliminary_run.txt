@@ -1,0 +1,30 @@
+sto    VLL zstd e0                 370.2 Mbps  99.0 dB err   0 enc   5.2 dec   2.5 | 100: 2723.0/5208.2 1000:   13.9/  15.5 2500:   10.2/  11.7
+sto    VLL+NIB bloques p3 e0       351.4 Mbps  99.0 dB err   0 enc  10.9 dec   7.1 | 100: 2550.3/4855.5 1000:   23.9/  28.6 2500:   20.3/  24.7
+sto    VLL+NIB bloques p1 e0       316.3 Mbps  99.0 dB err   0 enc  96.4 dec  93.1 | 100: 4978.1/9335.8 1000: 4929.6/9287.7 2500: 4926.4/9284.5
+sto    VLL zstd e2                 273.3 Mbps  49.8 dB err   2 enc   4.6 dec   2.0 | 100: 1763.4/3351.0 1000:   11.2/  13.1 2500:    8.5/  10.3
+sto    VLL+NIB bloques p3 e2       249.9 Mbps  49.7 dB err   2 enc  11.4 dec   8.6 | 100: 1547.1/2920.9 1000:   24.3/  30.2 2500:   21.8/  27.7
+sto    VLL+NIB bloques p1 e2       224.6 Mbps  49.6 dB err   2 enc  81.3 dec  79.5 | 100: 4037.2/7587.4 1000: 4002.3/7554.5 2500: 4000.0/7552.3
+sto    VLL zstd e5                 163.2 Mbps  40.7 dB err   5 enc   3.7 dec   1.6 | 100:  686.3/1242.5 1000:    8.1/   9.1 2500:    6.5/   7.4
+sto    VLL+NIB bloques p3 e5       144.9 Mbps  40.7 dB err   5 enc   9.7 dec   7.4 | 100:  521.4/ 923.3 1000:   19.5/  22.3 2500:   18.0/  20.9
+sto    VLL+NIB bloques p1 e5       127.5 Mbps  40.6 dB err   5 enc  61.4 dec  59.3 | 100: 2808.8/5247.1 1000: 2778.8/5229.4 2500: 2776.9/5228.2
+sto    x264 ultrafast qp0          368.3 Mbps  99.0 dB err   0 enc   7.0 dec   9.1 | 100: 2717.4/5182.1 1000:   22.4/  26.9 2500:   18.7/  23.2
+sto    x264 veryfast qp0           317.0 Mbps  99.0 dB err   0 enc  35.0 dec  35.5 | 100: 2259.2/4255.9 1000: 1208.1/2245.4 2500: 1204.7/2242.0
+sto    x264 ultrafast crf4         239.9 Mbps  49.6 dB err   5 enc   6.6 dec   6.8 | 100: 1422.2/2708.0 1000:   17.4/  20.4 2500:   15.0/  18.0
+sto    x264 ultrafast crf14         91.0 Mbps  40.6 dB err  17 enc   5.4 dec   3.3 | 100:   24.7/  28.5 1000:   10.2/  12.9 2500:    9.3/  11.9
+sto    x264 veryfast crf14          52.6 Mbps  38.6 dB err  28 enc  15.1 dec   9.6 | 100:   36.2/  57.1 1000:   27.1/  38.2 2500:   26.5/  37.2
+sto    x264 ultrafast crf20         29.3 Mbps  35.5 dB err  31 enc   3.4 dec   1.6 | 100:    9.8/  11.5 1000:    5.4/   6.1 2500:    5.1/   5.8
+cs     VLL zstd e0                  89.5 Mbps  99.0 dB err   0 enc   4.4 dec   1.8 | 100:   22.0/  29.1 1000:    7.7/   9.1 2500:    6.8/   8.1
+cs     VLL+NIB bloques p3 e0        86.5 Mbps  99.0 dB err   0 enc   9.1 dec   7.2 | 100:   31.3/  38.8 1000:   17.8/  22.7 2500:   16.9/  21.6
+cs     VLL+NIB bloques p1 e0        63.1 Mbps  99.0 dB err   0 enc  31.7 dec  28.7 | 100: 1008.8/1795.3 1000:  998.9/1785.8 2500:  998.2/1785.2
+cs     VLL zstd e2                   7.8 Mbps  48.7 dB err   2 enc   1.1 dec   0.4 | 100:    2.9/   9.9 1000:    1.6/   3.1 2500:    1.5/   2.6
+cs     VLL+NIB bloques p3 e2         7.8 Mbps  49.5 dB err   2 enc   5.2 dec   4.0 | 100:   10.5/  13.2 1000:    9.3/  11.0 2500:    9.3/  11.0
+cs     VLL+NIB bloques p1 e2         5.2 Mbps  50.1 dB err   2 enc   6.6 dec   5.1 | 100:   13.3/  27.5 1000:   12.3/  24.9 2500:   12.2/  24.8
+cs     VLL zstd e5                   4.0 Mbps  45.0 dB err   5 enc   0.9 dec   0.3 | 100:    2.0/   8.7 1000:    1.2/   2.4 2500:    1.2/   2.0
+cs     VLL+NIB bloques p3 e5         5.6 Mbps  44.7 dB err   5 enc   4.8 dec   3.8 | 100:    9.5/  11.2 1000:    8.7/  10.5 2500:    8.6/  10.5
+cs     VLL+NIB bloques p1 e5         3.9 Mbps  45.0 dB err   5 enc   5.4 dec   4.1 | 100:   10.6/  23.0 1000:    9.9/  21.8 2500:    9.9/  21.7
+cs     x264 ultrafast qp0           79.2 Mbps  99.0 dB err   0 enc   5.0 dec   3.2 | 100:   21.5/  24.5 1000:    9.6/  11.4 2500:    8.8/  10.5
+cs     x264 veryfast qp0            63.6 Mbps  99.0 dB err   0 enc  13.0 dec   8.7 | 100:   32.6/  40.2 1000:   23.0/  30.1 2500:   22.4/  29.5
+cs     x264 ultrafast crf4          71.1 Mbps  59.7 dB err   3 enc   5.2 dec   2.7 | 100:   19.8/  23.8 1000:    9.1/  11.4 2500:    8.4/  10.5
+cs     x264 ultrafast crf14          4.1 Mbps  53.0 dB err  10 enc   2.4 dec   0.5 | 100:    3.6/   4.7 1000:    3.0/   4.0 2500:    2.9/   4.0
+cs     x264 veryfast crf14           7.3 Mbps  49.9 dB err  46 enc   7.4 dec   1.7 | 100:   10.4/  15.6 1000:    9.2/  14.4 2500:    9.1/  14.4
+cs     x264 ultrafast crf20          1.4 Mbps  49.8 dB err  18 enc   2.0 dec   0.3 | 100:    2.6/   3.7 1000:    2.4/   3.0 2500:    2.3/   2.9
