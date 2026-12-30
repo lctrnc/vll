@@ -1,0 +1,56 @@
+personas 40 foto (112, 92)
+sin cara detectada 0
+## caras92.yuv original identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ0                322.4 Mb/s  99.0 dB lat  10.5 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 sin perdida    241.3 Mb/s  99.0 dB lat  16.0 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ2                275.0 Mb/s  50.1 dB lat  10.3 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR          175.2 Mb/s  50.2 dB lat  14.4 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         241.3 Mb/s  99.0 dB lat  15.9 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ5                213.3 Mb/s  41.6 dB lat   8.5 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR           56.8 Mb/s  41.6 dB lat   7.7 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         211.0 Mb/s  52.7 dB lat  15.0 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ10               159.8 Mb/s  35.7 dB lat   6.8 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR            8.2 Mb/s  35.8 dB lat   4.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         162.6 Mb/s  49.2 dB lat  13.1 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ20               104.9 Mb/s  30.4 dB lat   5.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR            2.6 Mb/s  30.4 dB lat   3.5 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         103.9 Mb/s  45.2 dB lat  11.0 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 crf34            2.1 Mb/s  29.2 dB lat   3.4 ms identifica 100.0%  verifica@0,1%  99.8%  n=600
+  x264 crf40            1.3 Mb/s  25.8 dB lat   3.3 ms identifica  86.2%  verifica@0,1%  66.0%  n=600
+  x264 crf45            1.0 Mb/s  23.2 dB lat   2.8 ms identifica  23.2%  verifica@0,1%  12.8%  n=600
+## caras40.yuv original identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ0                251.5 Mb/s  99.0 dB lat  10.6 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 sin perdida    235.6 Mb/s  99.0 dB lat  16.1 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ2                183.4 Mb/s  48.2 dB lat   9.3 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR          141.5 Mb/s  48.3 dB lat  12.9 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         179.8 Mb/s  51.1 dB lat  14.6 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ5                105.0 Mb/s  40.4 dB lat   6.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR           29.1 Mb/s  40.2 dB lat   6.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos          99.9 Mb/s  45.4 dB lat  10.3 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ10                71.8 Mb/s  35.1 dB lat   4.5 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR            1.8 Mb/s  35.0 dB lat   2.8 ms identifica  99.8%  verifica@0,1%  99.7%  n=600
+  x264 =datos          75.9 Mb/s  43.7 dB lat   9.1 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ20                38.3 Mb/s  30.5 dB lat   2.6 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR            0.8 Mb/s  30.5 dB lat   2.8 ms identifica  83.5%  verifica@0,1%  52.2%  n=600
+  x264 =datos          40.7 Mb/s  41.0 dB lat   7.9 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 crf34            1.3 Mb/s  32.2 dB lat   2.9 ms identifica  97.7%  verifica@0,1%  90.2%  n=600
+  x264 crf40            0.6 Mb/s  28.9 dB lat   2.7 ms identifica  55.0%  verifica@0,1%  34.0%  n=600
+  x264 crf45            0.4 Mb/s  27.2 dB lat   2.5 ms identifica   7.2%  verifica@0,1%   1.3%  n=600
+## caras26.yuv original identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ0                235.9 Mb/s  99.0 dB lat  10.1 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 sin perdida    234.6 Mb/s  99.0 dB lat  15.7 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ2                163.5 Mb/s  47.9 dB lat   8.9 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR          138.9 Mb/s  48.1 dB lat  12.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos         163.4 Mb/s  49.8 dB lat  13.1 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ5                 78.7 Mb/s  40.3 dB lat   5.4 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR           28.4 Mb/s  40.3 dB lat   6.5 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =datos          78.7 Mb/s  44.0 dB lat   9.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ10                45.8 Mb/s  35.4 dB lat   3.2 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 =PSNR            1.4 Mb/s  35.4 dB lat   2.7 ms identifica  98.3%  verifica@0,1%  89.7%  n=600
+  x264 =datos          44.9 Mb/s  41.5 dB lat   7.9 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+VLL λ20                25.9 Mb/s  30.6 dB lat   2.2 ms identifica 100.0%  verifica@0,1%  98.8%  n=600
+  x264 =PSNR            0.6 Mb/s  30.7 dB lat   2.3 ms identifica  55.8%  verifica@0,1%  30.5%  n=600
+  x264 =datos          26.3 Mb/s  40.2 dB lat   6.3 ms identifica 100.0%  verifica@0,1% 100.0%  n=600
+  x264 crf34            1.1 Mb/s  33.1 dB lat   2.8 ms identifica  85.2%  verifica@0,1%  56.8%  n=600
+  x264 crf40            0.4 Mb/s  29.9 dB lat   2.4 ms identifica  38.5%  verifica@0,1%  18.7%  n=600
+  x264 crf45            0.3 Mb/s  28.6 dB lat   2.3 ms identifica   6.3%  verifica@0,1%   0.5%  n=600
