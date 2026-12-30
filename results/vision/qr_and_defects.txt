@@ -1,0 +1,56 @@
+## qr_limpio original lee 60 /60
+VLL λ0      5.83 Mb/s  99.0 dB lat   1.8 ms lee 60/60
+VLL λ2      5.83 Mb/s  99.0 dB lat   1.7 ms lee 60/60
+VLL λ5      5.83 Mb/s  99.0 dB lat   1.7 ms lee 60/60
+VLL λ10     5.83 Mb/s  99.0 dB lat   1.8 ms lee 60/60
+VLL λ20     5.83 Mb/s  99.0 dB lat   1.7 ms lee 60/60
+VLL λ40     5.83 Mb/s  99.0 dB lat   1.9 ms lee 60/60
+x264 ultrafast crf1     34.36 Mb/s  59.9 dB lat   3.7 ms lee 60/60
+x264 ultrafast crf18    19.69 Mb/s  42.6 dB lat   3.2 ms lee 60/60
+x264 ultrafast crf28    12.86 Mb/s  33.2 dB lat   3.1 ms lee 60/60
+x264 ultrafast crf34     8.95 Mb/s  27.7 dB lat   3.0 ms lee 60/60
+x264 ultrafast crf40     5.54 Mb/s  22.6 dB lat   2.6 ms lee 60/60
+x264 ultrafast crf45     4.80 Mb/s  21.7 dB lat   3.1 ms lee 60/60
+x264 ultrafast crf51     4.68 Mb/s  21.5 dB lat   2.7 ms lee 60/60
+x264 medium crf1      6.90 Mb/s  44.8 dB lat  13.6 ms lee 60/60
+x264 medium crf18     4.52 Mb/s  39.6 dB lat  14.3 ms lee 60/60
+x264 medium crf28     3.08 Mb/s  32.1 dB lat  13.3 ms lee 60/60
+x264 medium crf34     2.38 Mb/s  27.0 dB lat  14.2 ms lee 60/60
+x264 medium crf40     1.93 Mb/s  23.5 dB lat  14.4 ms lee 60/60
+x264 medium crf45     1.78 Mb/s  22.0 dB lat  15.0 ms lee 60/60
+x264 medium crf51     1.69 Mb/s  20.9 dB lat  16.4 ms lee 60/60
+## qr_camara original lee 60 /60
+VLL λ0    285.33 Mb/s  99.0 dB lat  10.3 ms lee 60/60
+VLL λ2    226.86 Mb/s  49.1 dB lat  10.0 ms lee 60/60
+VLL λ5    139.99 Mb/s  41.0 dB lat   6.5 ms lee 60/60
+VLL λ10    81.30 Mb/s  37.6 dB lat   3.6 ms lee 60/60
+VLL λ20    70.38 Mb/s  35.9 dB lat   3.1 ms lee 60/60
+VLL λ40    66.19 Mb/s  31.1 dB lat   3.1 ms lee 60/60
+x264 ultrafast crf1    176.28 Mb/s  50.7 dB lat  15.5 ms lee 60/60
+x264 ultrafast crf18    17.55 Mb/s  37.2 dB lat   4.2 ms lee 60/60
+x264 ultrafast crf28     7.89 Mb/s  33.3 dB lat   3.7 ms lee 60/60
+x264 ultrafast crf34     4.74 Mb/s  29.5 dB lat   3.2 ms lee 60/60
+x264 ultrafast crf40     2.70 Mb/s  25.9 dB lat   3.3 ms lee 60/60
+x264 ultrafast crf45     2.00 Mb/s  24.2 dB lat   3.2 ms lee 60/60
+x264 ultrafast crf51     1.95 Mb/s  23.8 dB lat   3.1 ms lee 60/60
+x264 medium crf1    160.35 Mb/s  50.7 dB lat 2329.4 ms lee 60/60
+x264 medium crf18     7.39 Mb/s  37.9 dB lat 217.5 ms lee 60/60
+x264 medium crf28     2.69 Mb/s  33.8 dB lat  15.4 ms lee 60/60
+x264 medium crf34     1.66 Mb/s  30.5 dB lat  13.9 ms lee 60/60
+x264 medium crf40     1.19 Mb/s  27.1 dB lat  13.4 ms lee 60/60
+x264 medium crf45     1.04 Mb/s  25.4 dB lat  13.3 ms lee 60/60
+x264 medium crf51     1.00 Mb/s  24.4 dB lat  13.1 ms lee 57/60
+## defectos original (np.float64(1.4200000762939453), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+VLL λ0          200.8 Mb/s  99.0 dB err0 lat    9.8 (np.float64(1.4200000762939453), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+VLL λ2           98.4 Mb/s  47.1 dB err2 lat    6.8 (np.float64(1.4280987167358392), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =datos        95.0 Mb/s  47.9 dB err5 lat   10.4 (np.float64(1.3361985206603992), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =PSNR         83.8 Mb/s  47.1 dB err6 lat    9.8 (np.float64(1.428100624084472), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+medium =datos    98.5 Mb/s  50.2 dB err6 lat 1853.6 (np.float64(1.433022955656051), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+VLL λ5           16.2 Mb/s  41.5 dB err5 lat    2.1 (np.float64(1.8187313711643216), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =datos        14.4 Mb/s  42.9 dB err10 lat    5.4 (np.float64(1.570500068664548), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =PSNR          1.4 Mb/s  41.6 dB err21 lat    2.5 (np.float64(1.7400016784667969), {12: np.float64(97.3), 20: np.float64(100.0), 30: np.float64(100.0)})
+medium =datos    15.7 Mb/s  43.7 dB err11 lat  867.5 (np.float64(1.3724005317687966), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+VLL λ10           6.7 Mb/s  37.0 dB err10 lat    1.6 (np.float64(2.141000137329096), {12: np.float64(96.2), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =datos         6.8 Mb/s  42.7 dB err13 lat    4.8 (np.float64(1.5086001968383755), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
+uf =PSNR          0.0 Mb/s  39.0 dB err39 lat    2.3 (np.float64(0.0), {12: np.float64(0.0), 20: np.float64(0.0), 30: np.float64(0.0)})
+medium =datos     6.8 Mb/s  43.1 dB err14 lat  404.0 (np.float64(1.3779996919631945), {12: np.float64(100.0), 20: np.float64(100.0), 30: np.float64(100.0)})
