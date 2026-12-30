@@ -1,0 +1,56 @@
+## multitud {'objetos': np.float64(5.3), 'caras': np.float64(205.8)}
+VLL λ0                302.6 Mb/s  99.0 dB err  0 lat   12.8 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ2                223.2 Mb/s  49.1 dB err  2 lat    9.9 ms {'objetos': 94.9, 'caras': 97.7}
+x264 uf =datos        258.0 Mb/s  99.0 dB err  0 lat   19.7 ms {'objetos': 100.0, 'caras': 100.0}
+x264 uf =PSNR         120.9 Mb/s  49.0 dB err  6 lat   12.9 ms {'objetos': 95.7, 'caras': 98.1}
+x264 medium =datos    179.0 Mb/s  99.0 dB err  0 lat 1605.9 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ5                165.2 Mb/s  41.8 dB err  5 lat    8.0 ms {'objetos': 90.4, 'caras': 94.9}
+x264 uf =datos        163.2 Mb/s  52.1 dB err  4 lat   14.8 ms {'objetos': 98.1, 'caras': 98.5}
+x264 uf =PSNR          53.6 Mb/s  41.7 dB err 16 lat    8.5 ms {'objetos': 93.8, 'caras': 95.0}
+x264 medium =datos    179.0 Mb/s  99.0 dB err  0 lat 1616.3 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ10               117.4 Mb/s  36.0 dB err 10 lat    6.3 ms {'objetos': 81.7, 'caras': 88.6}
+x264 uf =datos        117.5 Mb/s  48.7 dB err  7 lat   12.5 ms {'objetos': 96.2, 'caras': 98.1}
+x264 uf =PSNR          25.7 Mb/s  36.0 dB err 36 lat    6.2 ms {'objetos': 89.6, 'caras': 91.2}
+x264 medium =datos     92.7 Mb/s  50.8 dB err  6 lat 1688.7 ms {'objetos': 96.9, 'caras': 98.4}
+## peatones {'objetos': np.float64(11.7), 'caras': np.float64(6.3)}
+VLL λ0                269.3 Mb/s  99.0 dB err  0 lat   12.4 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ2                218.4 Mb/s  50.0 dB err  2 lat   10.2 ms {'objetos': 97.2, 'caras': 97.9}
+x264 uf =datos        128.9 Mb/s  99.0 dB err  0 lat   12.0 ms {'objetos': 100.0, 'caras': 100.0}
+x264 uf =PSNR          45.1 Mb/s  50.0 dB err  7 lat    8.0 ms {'objetos': 98.3, 'caras': 97.3}
+x264 medium =datos    103.2 Mb/s  99.0 dB err  0 lat  990.9 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ5                173.2 Mb/s  42.4 dB err  5 lat    7.9 ms {'objetos': 91.7, 'caras': 95.7}
+x264 uf =datos        128.9 Mb/s  99.0 dB err  0 lat   12.3 ms {'objetos': 100.0, 'caras': 100.0}
+x264 uf =PSNR          14.0 Mb/s  42.3 dB err 21 lat    5.2 ms {'objetos': 96.0, 'caras': 97.4}
+x264 medium =datos    103.2 Mb/s  99.0 dB err  0 lat  965.4 ms {'objetos': 100.0, 'caras': 100.0}
+VLL λ10               129.4 Mb/s  36.4 dB err 10 lat    5.9 ms {'objetos': 81.1, 'caras': 85.5}
+x264 uf =datos        128.9 Mb/s  99.0 dB err  0 lat   12.1 ms {'objetos': 100.0, 'caras': 100.0}
+x264 uf =PSNR           4.7 Mb/s  36.4 dB err 58 lat    4.0 ms {'objetos': 84.8, 'caras': 89.7}
+x264 medium =datos    103.2 Mb/s  99.0 dB err  0 lat  967.6 ms {'objetos': 100.0, 'caras': 100.0}
+## auto {'objetos': np.float64(1.1)}
+VLL λ0                311.8 Mb/s  99.0 dB err  0 lat   13.6 ms {'objetos': 100.0}
+VLL λ2                228.8 Mb/s  49.1 dB err  2 lat   10.1 ms {'objetos': 94.1}
+x264 uf =datos        197.6 Mb/s  99.0 dB err  0 lat   15.2 ms {'objetos': 100.0}
+x264 uf =PSNR          70.7 Mb/s  49.1 dB err  6 lat    9.8 ms {'objetos': 100.0}
+x264 medium =datos    135.8 Mb/s  99.0 dB err  0 lat 1029.3 ms {'objetos': 100.0}
+VLL λ5                173.6 Mb/s  41.7 dB err  5 lat    8.0 ms {'objetos': 90.9}
+x264 uf =datos        197.6 Mb/s  99.0 dB err  0 lat   15.5 ms {'objetos': 100.0}
+x264 uf =PSNR          26.4 Mb/s  41.7 dB err 19 lat    7.1 ms {'objetos': 100.0}
+x264 medium =datos    135.8 Mb/s  99.0 dB err  0 lat 1051.4 ms {'objetos': 100.0}
+VLL λ10               127.3 Mb/s  35.9 dB err 10 lat    6.4 ms {'objetos': 84.8}
+x264 uf =datos        119.4 Mb/s  52.9 dB err  3 lat   12.5 ms {'objetos': 100.0}
+x264 uf =PSNR          10.1 Mb/s  35.8 dB err 36 lat    5.7 ms {'objetos': 90.3}
+x264 medium =datos    135.8 Mb/s  99.0 dB err  0 lat 1023.2 ms {'objetos': 100.0}
+## ciudad {'objetos': np.float64(6.6)}
+VLL λ0                373.1 Mb/s  99.0 dB err  0 lat   14.3 ms {'objetos': 100.0}
+VLL λ2                274.2 Mb/s  49.8 dB err  2 lat   11.8 ms {'objetos': 96.5}
+x264 uf =datos        276.5 Mb/s  51.2 dB err  4 lat   19.5 ms {'objetos': 96.5}
+x264 uf =PSNR         251.8 Mb/s  49.8 dB err  5 lat   18.3 ms {'objetos': 98.0}
+x264 medium =datos    248.1 Mb/s  52.3 dB err  7 lat 3200.6 ms {'objetos': 99.0}
+VLL λ5                163.5 Mb/s  40.7 dB err  5 lat    8.4 ms {'objetos': 96.0}
+x264 uf =datos        163.3 Mb/s  44.9 dB err  8 lat   14.2 ms {'objetos': 96.1}
+x264 uf =PSNR          97.9 Mb/s  40.8 dB err 15 lat   10.2 ms {'objetos': 95.9}
+x264 medium =datos    163.0 Mb/s  47.1 dB err 11 lat 2681.6 ms {'objetos': 96.5}
+VLL λ10                80.4 Mb/s  35.1 dB err 10 lat    5.2 ms {'objetos': 91.3}
+x264 uf =datos         79.1 Mb/s  39.4 dB err 19 lat    9.2 ms {'objetos': 94.9}
+x264 uf =PSNR          28.3 Mb/s  35.0 dB err 31 lat    5.6 ms {'objetos': 95.5}
+x264 medium =datos     80.6 Mb/s  41.0 dB err 24 lat 1808.7 ms {'objetos': 96.5}
